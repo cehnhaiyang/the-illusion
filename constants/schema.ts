@@ -58,7 +58,6 @@ export const GAME_STATE_SCHEMA = `{
           "id": "vending_machine",
           "name": "自动售货机",
           "description": "一台老旧的售货机，里面的饮料似乎过期了。",
-          "imagePrompt": "old rusty vending machine, dirty glass, 8k",
           "modelPrompt": "old vending machine, low poly",
           "state": "通电",
           "interactions": [

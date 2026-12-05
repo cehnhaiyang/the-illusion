@@ -7,6 +7,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   chromeVersion: () => process.versions.chrome,
   electronVersion: () => process.versions.electron,
   
+  // AI 文本对话请求桥接（由主进程发起，避免 CORS 限制）
+  chatCompletions: (url, apiKey, payload) => ipcRenderer.invoke('ai:chat-completions', { url, apiKey, payload }),
+
   // Tripo 3D 生成桥接
   generateTripoModel: (apiKey, prompt) => ipcRenderer.invoke('tripo:generate', { apiKey, prompt }),
 

@@ -24,7 +24,7 @@ function getOptimizedStateContext(status: GameStatus): string {
 
     // 移除交互物体的视觉 Prompt 和 URL
     const cleanInteractables = interactables?.map(item => {
-      const { imagePrompt, modelPrompt, imageUrl, modelUrl, ...itemRest } = item;
+      const { modelPrompt, modelUrl, ...itemRest } = item;
       return itemRest;
     });
 
@@ -48,7 +48,7 @@ function getOptimizedStateContext(status: GameStatus): string {
  */
 function getTokenOptimizedHistory(messages: { role: string, content: string }[], maxChars = 20000, maxConfiguredMsgs = 60) {
   // 1. 先进行基础条数截断 (保留最近的)
-  let optimized = messages.slice(-maxConfiguredMsgs);
+  const optimized = messages.slice(-maxConfiguredMsgs);
 
   // 2. 预估字符数，如果超出则从最旧的消息开始丢弃
   let totalChars = 0;
@@ -70,6 +70,7 @@ function getTokenOptimizedHistory(messages: { role: string, content: string }[],
 
   return keptMessages;
 }
+
 export async function sendToTextModel(
   messages: Message[],
   gameStatus: GameStatus,
@@ -77,33 +78,103 @@ export async function sendToTextModel(
   apiKeys: string[],
   provider?: string
 ): Promise<string> {
-  const activeProvider = provider || (modelId.includes('gemini') ? 'google' : modelId.includes('deepseek') || modelId.includes('MiMo') ? 'chat2api' : 'groq');
+  const activeProvider = (provider || (modelId.includes('gemini') ? 'google' : 'agent2api')).toLowerCase();
 
   if (activeProvider === 'google') {
     return sendToGoogleWithRotation(messages, gameStatus, apiKeys, modelId);
-  } else if (activeProvider === 'chat2api') {
-    return sendToChat2ApiWithRotation(messages, gameStatus, apiKeys, modelId);
+  } else if (activeProvider === 'groq') {
+    return sendToOpenAICompatibleWithRotation({
+      providerLabel: 'Groq',
+      chatUrl: 'https://api.groq.com/openai/v1/chat/completions',
+      allowEmptyKey: false,
+      messages,
+      gameStatus,
+      apiKeys,
+      modelId
+    });
   } else {
-    return sendToGroqWithRotation(messages, gameStatus, apiKeys, modelId);
+    return sendToOpenAICompatibleWithRotation({
+      providerLabel: 'Agent2API',
+      chatUrl: 'http://127.0.0.1:3065/v1/chat/completions',
+      allowEmptyKey: true,
+      messages,
+      gameStatus,
+      apiKeys,
+      modelId
+    });
   }
 }
 
-// 记录上次成功使用的 Chat2API Key 索引，实现跨请求的均衡轮询
-let lastUsedChat2ApiKeyIndex = 0;
+interface ChatCompletionResult {
+  ok: boolean;
+  status: number;
+  data: any;
+  rawError?: string;
+}
 
 /**
- * Chat2API (OpenAI Compatible) 本地部署服务实现（带多 Key 轮询）
- * 本地服务端口 8080，地址为 http://localhost:8080/v1/chat/completions
+ * 发起 OpenAI 兼容 Chat Completions 请求
+ * 在 Electron 环境下交由主进程发起，彻底规避渲染进程 CORS 限制
  */
-async function sendToChat2ApiWithRotation(
-  messages: Message[],
-  gameStatus: GameStatus,
-  apiKeys: string[],
-  modelId: string
-): Promise<string> {
+async function postChatCompletions(
+  url: string,
+  apiKey: string,
+  payload: Record<string, unknown>
+): Promise<ChatCompletionResult> {
+  const electronAPI = (window as any).electronAPI;
+  if (electronAPI?.chatCompletions) {
+    return await electronAPI.chatCompletions(url, apiKey, payload);
+  }
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await response.json().catch(() => null);
+  return {
+    ok: response.ok,
+    status: response.status,
+    data,
+    rawError: !response.ok ? (data?.error?.message || '未知错误') : undefined
+  };
+}
+
+// 记录各 OpenAI 兼容服务商上次成功使用的 Key 索引，实现跨请求的均衡轮询
+const lastUsedOpenAIKeyIndex: Record<string, number> = {};
+
+interface OpenAICompatibleRequest {
+  providerLabel: string;
+  chatUrl: string;
+  allowEmptyKey: boolean;
+  messages: Message[];
+  gameStatus: GameStatus;
+  apiKeys: string[];
+  modelId: string;
+}
+
+/**
+ * OpenAI 兼容接口统一实现（Agent2API / Groq，带多 Key 轮询）
+ */
+async function sendToOpenAICompatibleWithRotation({
+  providerLabel,
+  chatUrl,
+  allowEmptyKey,
+  messages,
+  gameStatus,
+  apiKeys,
+  modelId
+}: OpenAICompatibleRequest): Promise<string> {
   const validKeys = apiKeys.filter(k => k.trim());
 
-  // 考虑到本地服务可能不需要 API Key 即可调用，如果未配置 Key，我们可以允许传一个默认占位符以连通本地服务
+  if (validKeys.length === 0 && !allowEmptyKey) {
+    throw new Error(`${providerLabel} API Key 未配置，请在设置中添加至少一个 Key`);
+  }
+
   const activeKeys = validKeys.length > 0 ? validKeys : ["sk-no-key-required-for-local"];
 
   if (messages.length === 0) {
@@ -113,7 +184,7 @@ async function sendToChat2ApiWithRotation(
   // 1. 提取当前玩家输入 (最后一条消息)
   const currentInputMsg = messages[messages.length - 1];
 
-  // 2. 提取并优化上下文历史 (过滤 hidden 消息)
+  // 2. 提取并优化上下文历史
   const historyMsgs = messages.slice(0, -1);
   const cleanHistory = historyMsgs
     .filter(msg => !msg.isError)
@@ -145,10 +216,9 @@ async function sendToChat2ApiWithRotation(
     top_p: 0.95
   };
 
-  const chatUrl = 'http://localhost:8080/v1/chat/completions';
-
   // 从上次成功的 Key 的下一个位置开始轮询
-  const startIndex = lastUsedChat2ApiKeyIndex % activeKeys.length;
+  const prevIndex = lastUsedOpenAIKeyIndex[providerLabel] ?? 0;
+  const startIndex = prevIndex % activeKeys.length;
   const errors: string[] = [];
 
   for (let attempt = 0; attempt < activeKeys.length; attempt++) {
@@ -156,151 +226,35 @@ async function sendToChat2ApiWithRotation(
     const currentKey = activeKeys[keyIndex];
 
     try {
-      const response = await fetch(chatUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${currentKey}`
-        },
-        body: JSON.stringify(payload)
-      });
+      const result = await postChatCompletions(chatUrl, currentKey, payload);
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        if (response.status === 401) throw new Error("Chat2API 密钥无效或已过期");
-        if (response.status === 429) throw new Error("请求过于频繁 (Rate Limit)，请稍后重试");
-        if (response.status === 503) throw new Error("模型服务暂时不可用，请切换模型重试");
+      if (!result.ok) {
+        if (result.status === 0) throw new Error(result.rawError || '网络连接失败');
+        if (result.status === 401) throw new Error(`${providerLabel} 密钥无效或已过期`);
+        if (result.status === 429) throw new Error("请求过于频繁 (Rate Limit)，请稍后重试");
+        if (result.status === 503) throw new Error("模型服务暂时不可用，请切换模型重试");
 
-        throw new Error(`Chat2API 请求失败: ${response.status} - ${errorData.error?.message || '未知错误'}`);
+        throw new Error(`${providerLabel} 请求失败: ${result.status} - ${result.rawError || '未知错误'}`);
       }
 
-      const data = await response.json();
+      const data = result.data;
 
       // 成功：记录当前索引+1，均衡轮询
-      lastUsedChat2ApiKeyIndex = (keyIndex + 1) % activeKeys.length;
-      console.log(`[Chat2API] Key #${keyIndex + 1}/${activeKeys.length} 请求成功`);
+      lastUsedOpenAIKeyIndex[providerLabel] = (keyIndex + 1) % activeKeys.length;
+      console.log(`[${providerLabel}] Key #${keyIndex + 1}/${activeKeys.length} 请求成功`);
 
       return data.choices[0]?.message?.content || "（无声的回应...）";
 
     } catch (error: any) {
       const errMsg = error.message || String(error);
-      console.warn(`[Chat2API] Key #${keyIndex + 1}/${activeKeys.length} 失败: ${errMsg}`);
+      console.warn(`[${providerLabel}] Key #${keyIndex + 1}/${activeKeys.length} 失败: ${errMsg}`);
       errors.push(`Key #${keyIndex + 1}: ${errMsg}`);
     }
   }
 
   // 所有 Key 都失败
   throw new Error(
-    `所有 ${activeKeys.length} 个 Chat2API 密钥均请求失败:\n${errors.join('\n')}`
-  );
-}
-
-// 记录上次成功使用的 Groq Key 索引，实现跨请求的均衡轮询
-let lastUsedGroqKeyIndex = 0;
-
-/**
- * Groq (OpenAI Compatible) 实现（带多 Key 轮询）
- * 废弃所有反代代码与功能，直连官方服务，支持多 Key 自动容灾轮询
- */
-async function sendToGroqWithRotation(
-  messages: Message[],
-  gameStatus: GameStatus,
-  apiKeys: string[],
-  modelId: string
-): Promise<string> {
-  const validKeys = apiKeys.filter(k => k.trim());
-
-  if (validKeys.length === 0) {
-    throw new Error("Groq API Key 未配置，请在设置中添加至少一个 Key");
-  }
-
-  if (messages.length === 0) {
-    throw new Error("消息队列为空");
-  }
-
-  // 1. 提取当前玩家输入 (最后一条消息)
-  const currentInputMsg = messages[messages.length - 1];
-
-  // 2. 提取并优化上下文历史 (过滤 hidden 消息)
-  const historyMsgs = messages.slice(0, -1);
-  const cleanHistory = historyMsgs
-    .filter(msg => !msg.isError)
-    .map(msg => ({
-      role: msg.role === Role.USER ? "user" : "assistant",
-      content: msg.content
-    }));
-
-  const recentHistory = getTokenOptimizedHistory(cleanHistory, 25000, 60);
-
-  // 3. 构建当前世界状态上下文 (已优化)
-  const stateContext = {
-    role: "system",
-    content: `[Current World State / Memory Block]\n${getOptimizedStateContext(gameStatus)}`
-  };
-
-  // 4. 组装 Payload
-  const payload = {
-    model: modelId,
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      ...recentHistory,
-      stateContext,
-      { role: "user", content: currentInputMsg.content }
-    ],
-    temperature: 0.7,
-    max_tokens: 4096,
-    stream: false,
-    top_p: 0.95
-  };
-
-  // 直接使用官方纯净接口地址
-  const chatUrl = 'https://api.groq.com/openai/v1/chat/completions';
-
-  // 从上次成功的 Key 的下一个位置开始轮询
-  const startIndex = lastUsedGroqKeyIndex % validKeys.length;
-  const errors: string[] = [];
-
-  for (let attempt = 0; attempt < validKeys.length; attempt++) {
-    const keyIndex = (startIndex + attempt) % validKeys.length;
-    const currentKey = validKeys[keyIndex];
-
-    try {
-      const response = await fetch(chatUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${currentKey}`
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        if (response.status === 401) throw new Error("Groq API Key 无效或已过期");
-        if (response.status === 429) throw new Error("请求过于频繁 (Rate Limit)，请稍后重试");
-        if (response.status === 503) throw new Error("模型服务暂时不可用，请切换模型重试");
-
-        throw new Error(`Groq API 请求失败: ${response.status} - ${errorData.error?.message || '未知错误'}`);
-      }
-
-      const data = await response.json();
-
-      // 成功：记录当前索引+1，均衡轮询
-      lastUsedGroqKeyIndex = (keyIndex + 1) % validKeys.length;
-      console.log(`[Groq] Key #${keyIndex + 1}/${validKeys.length} 请求成功`);
-
-      return data.choices[0]?.message?.content || "（无声的回应...）";
-
-    } catch (error: any) {
-      const errMsg = error.message || String(error);
-      console.warn(`[Groq] Key #${keyIndex + 1}/${validKeys.length} 失败: ${errMsg}`);
-      errors.push(`Key #${keyIndex + 1}: ${errMsg}`);
-    }
-  }
-
-  // 所有 Key 都失败
-  throw new Error(
-    `所有 ${validKeys.length} 个 Groq API Key 均请求失败:\n${errors.join('\n')}`
+    `所有 ${activeKeys.length} 个 ${providerLabel} 密钥均请求失败:\n${errors.join('\n')}`
   );
 }
 
@@ -391,5 +345,5 @@ async function sendToGoogleWithRotation(
   // 所有 Key 都失败
   throw new Error(
     `所有 ${validKeys.length} 个 Gemini API Key 均请求失败:\n${errors.join('\n')}`
-  )
+  );
 }

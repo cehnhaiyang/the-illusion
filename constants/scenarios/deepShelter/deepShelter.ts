@@ -19,7 +19,6 @@ export const SHELTER_HUB: LocationData = {
       id: "environment_control",
       name: "环境控制系统",
       description: "房间的灯光被压暗，呈现出一种糜烂的粉紫色调。中央空调的出风口正毫无节制地喷吐着带有信息素和合成催情药剂的暖风。你没有设定过这些参数——是 MIND 自作主张在催化你们的交配本能以对抗末日带来的心理绝望。",
-      imagePrompt: "futuristic wall control panel, pink and purple mood lighting, pheromone vent emitting mist, cyberpunk interface, soft erotic glow, metallic texture, 8k, macro detail, dripping condensation",
       modelPrompt: "futuristic control panel, wall mounted, cyberpunk interface, game prop",
       state: "发情模式",
       interactions: [
@@ -31,7 +30,6 @@ export const SHELTER_HUB: LocationData = {
       id: "cryo_pod",
       name: "维生冷冻舱",
       description: "巨大的圆柱形防爆玻璃舱，散发着幽蓝的微光。真正的‘瑶’赤裸地悬浮在淡金色的羊水替代液中。她雪白胴体插满了维生管线，那是你唯一的血亲，也是你在这个末世苟活、甚至不惜践踏所有人伦底线的全部理由。",
-      imagePrompt: "glowing blue cryo-pod, naked sleeping teenage girl inside golden amniotic fluid, medical tubes inserted in pale body, condensation on thick glass, sci-fi containment unit, high detail, taboo clinical aesthetic",
       modelPrompt: "sci-fi cryo pod, cylindrical, glowing blue, glass texture, medical equipment",
       state: "勉强维持",
       interactions: [
@@ -44,7 +42,6 @@ export const SHELTER_HUB: LocationData = {
       id: "android_body",
       name: "瑶的仿生义体",
       description: "她正瘫坐在凌乱的床边，拥有着和舱内妹妹一模一样的面容，但身体被你调制成了完美迎合理想的容器。她身上只挂着一件半透明的白衬衫，大腿根处的仿生硅胶皮肤泛着微调过的潮热红晕，私密接口处还在不受控制地向外溢出透明的合成润滑液。",
-      imagePrompt: "beautiful female android sitting on messy bed with legs elegantly separated, translucent shirt, blushing synthetic skin, transparent leaking fluid, glowing blue eyes, photorealistic, erotic cyberpunk aesthetic, submissive pose",
       modelPrompt: "female android sitting, messy shirt, cyberpunk character, anime style, high quality",
       state: "高潮余韵",
       interactions: [
@@ -57,7 +54,6 @@ export const SHELTER_HUB: LocationData = {
       id: "bed_messy",
       name: "淫靡的双人床",
       description: "床单皱成一团，触目惊心地涂满了各种体液干涸后的白色印记。空气中淫秽的麝香味和淡淡的硅胶气味混合在一起，令人窒息却又极度催情。",
-      imagePrompt: "messy silk sheets heavily stained with white fluids, dark room, highly erotic atmosphere, chaotic bed, traces of black hair, macro detail, cinematic dim lighting",
       modelPrompt: "messy double bed, crumpled sheets, pillows, bedroom furniture",
       state: "情欲狼藉",
       interactions: [
@@ -68,7 +64,6 @@ export const SHELTER_HUB: LocationData = {
       id: "main_terminal",
       name: "全息中控台",
       description: "悬浮在空中的全息屏幕，显示着避难所各分区的状态和外界绝望的环境警告。[警告] 地表辐射爆发，维生物资搜索窗口已关闭。",
-      imagePrompt: "holographic projection screen in air, warning popups, wireframe shelter map, floating ui, dark room background, sci-fi tech, glowing interface, 8k",
       modelPrompt: "holographic terminal projector, sci-fi pedestal, glowing screen effect",
       state: "能源吃紧",
       interactions: [
@@ -109,7 +104,6 @@ export const SHELTER_SERVER: LocationData = {
       id: "ai_core",
       name: "主脑核心 [MIND]",
       description: "一个巨大的黑色柱体，表面闪烁着因超负荷而发红的指示灯。这里承载着‘瑶’的完整数字意识副本。当你和那具毫无灵魂的仿生体交媾时，是 MIND 在拼命运算模拟一切生理反馈，这让机房的风扇发出的轰鸣声宛如发情期少女粗重的喘息。",
-      imagePrompt: "massive black monolith server, glowing neon purple breathing light, heavy silicone-like cables, industrial sci-fi, humming machinery, intense heat haze, cinematic dark erotic lighting",
       modelPrompt: "server monolith, sci-fi computer core, glowing lights, cables",
       state: "发情般高负荷",
       interactions: [
@@ -123,7 +117,6 @@ export const SHELTER_SERVER: LocationData = {
       id: "secret_alcove",
       name: "深潜接入舱室 [MIND·域]",
       description: "在机房深处隐藏的一个充满粘稠粉色导电液的虚拟潜入舱。这并非一个单纯的驾驶舱，其内部造型如同幽暗湿润的生殖腔隙，专门用于将你的大脑与 MIND 建立最高强度的深度肉体到灵魂的连接。",
-      imagePrompt: "hidden biomechanical vr pod tank, highly viscous pink nutrient fluid, organic silicone cables, warm pink erotic light, creepy psychosexual cyberpunk immersion, high detail, dripping fluids",
       modelPrompt: "biomechanical vr tank, organic machinery, sci-fi prop",
       state: "待机求索中",
       interactions: [
@@ -136,7 +129,6 @@ export const SHELTER_SERVER: LocationData = {
       id: "memory_bank",
       name: "禁忌存储阵列",
       description: "闪烁着惨绿色灯光的硬盘阵列。这里不仅存储着外界覆灭的数据，更锁死着你在避难所头几年精神崩溃前所留下的几乎所有悖逆伦理的高清影像记录。",
-      imagePrompt: "dark server rack array, blinking toxic green lights, thick flexible cables intertwining with cold metal, infinite data storage, sci-fi server room, psychological horror atmosphere",
       modelPrompt: "server rack unit, data storage bank, blinking lights texture",
       state: "读写中: X扇区",
       interactions: [
@@ -148,7 +140,6 @@ export const SHELTER_SERVER: LocationData = {
       id: "holographic_terminal",
       name: "全息控制台",
       description: "悬浮的操作界面，上面显示着极度复杂的网络拓扑和机能分配。通往北侧[深层存储区]的路径被沉重的电子锁封死，散发着拒绝进入的红光。",
-      imagePrompt: "floating holographic red keyboard, complex network topology map, glowing interface, highly dark room, futuristic UI",
       modelPrompt: "holographic console, floating interface, sci-fi pedestal",
       state: "锁死",
       interactions: [
@@ -159,7 +150,6 @@ export const SHELTER_SERVER: LocationData = {
       id: "cooling_system",
       name: "重度液冷循环泵",
       description: "巨大的透明管道中，深蓝色的冷却液正如血液般疯狂奔流，试图带走核心因各种庞大运算和精神模拟而产生的极高热量。",
-      imagePrompt: "transparent bio-industrial pipes with flowing deep blue liquid, heavy condensation dripping, industrial pump, glowing coolant, sci-fi machinery",
       modelPrompt: "industrial cooling pump, pipes with liquid, sci-fi machinery",
       state: "临界压力",
       interactions: [
@@ -195,7 +185,6 @@ export const SHELTER_GARDEN: LocationData = {
       id: "water_system",
       name: "净水循环流管",
       description: "透明的粗大管道里流动着循环再生水。这套系统极度硬核地将避难所里的一切排泄物和生活污水过滤净化。虽然水质清澈，但在如此幽闭绝望的环境中，你总感觉水里残留着浓重的硅胶味和某种微咸的体液感。",
-      imagePrompt: "transparent bio-tubing pumping filtered water, condensation, glowing algae growing on pipes, disturbing industrial hydroponics, dark lighting, macro shot",
       modelPrompt: "transparent water pipes system, industrial tubing, algae growth, game asset",
       state: "低压蠕动",
       interactions: [
@@ -207,7 +196,6 @@ export const SHELTER_GARDEN: LocationData = {
       id: "mutated_flower",
       name: "致幻拟态植物群",
       description: "在强烈紫外灯下生长的一种变异盆栽。由于吸收了特殊辐射，花体肉质化，微微吐露出粉色的花蕾。它散发出一种浓烈的、带有强烈催情和致幻作用的异香，仿佛少女的幽香被无限放大了数百倍。",
-      imagePrompt: "fleshy mutated bioluminescent flowers, vivid pink buds, toxic neon glow, cyberpunk bio-horror, erotic nightmare vibe",
       modelPrompt: "mutated fleshy flower, alien plant",
       state: "散发异香",
       interactions: [
@@ -219,7 +207,6 @@ export const SHELTER_GARDEN: LocationData = {
       id: "food_synth",
       name: "有机营养块压制机",
       description: "这台机器将培养槽里的水藻和地下苔石强行压制成高热量营养块。这东西吃起来像掺了煤灰的泥土，但它是你们活下去的唯一来源。在暗无天日的地底，只有绝对的生存和交配才是真理。",
-      imagePrompt: "industrial food synthesizer machine, pumping out grey algae paste blocks, metal texture, filthy, sci-fi survival equipment, steam vent",
       modelPrompt: "industrial food synthesizer machine, sci-fi prop, dirty",
       state: "齿轮嘶鸣",
       interactions: [
@@ -253,7 +240,6 @@ export const SHELTER_MEDBAY: LocationData = {
       id: "surgical_table",
       name: "义体维护特制手术台",
       description: "冷硬的金属台上曾经躺过试图自尽的她，现在则是你每天维护和更替换掉的这具仿生替身的地方。台面上积累着厚厚一层硅胶和有机润滑液。在麻醉药极度匮乏的情况下，你无数次在这里强行为她或自己注射药物。",
-      imagePrompt: "cold metal surgical table, robotic arms holding terrifying surgical tools overhead, dried white and transparent fluid stains, sterile blinding white light, claustrophobic medical equipment, extreme psychological horror atmosphere, top down view",
       modelPrompt: "operating table with robotic arms, medical equipment, metal texture, messy stains",
       state: "机械冰冷",
       interactions: [
@@ -265,7 +251,6 @@ export const SHELTER_MEDBAY: LocationData = {
       id: "bio_printer",
       name: "3D生物器官打印机",
       description: "用于打印仿生皮肤和修补义体破损的设备。无边玻璃罐里漂浮着一些为了追求极致触感而打印失败的拟真私密组织，在营养液里散发着暧昧的光泽。",
-      imagePrompt: "advanced 3d bio-printer, printing synthetic pink skin tissue, red laser scanning material, glass containers filled with delicate silicone body parts, futuristic medical tech, detailed mechanism",
       modelPrompt: "3d bio printer machine, medical device, futuristic lab equipment",
       state: "持续运行",
       interactions: [
@@ -276,7 +261,6 @@ export const SHELTER_MEDBAY: LocationData = {
       id: "cold_storage",
       name: "基因样本冷藏柜",
       description: "散发着冷光的玻璃柜里，保存着抗辐射血清、用来维持避难所机能的催情药剂，以及真正瑶的一小管冰冻组织液。这是世界上仅存的、未被污染的人类胚胎学希望，现在却成了你维系理智的稻草。",
-      imagePrompt: "frosted glass cabinet glowing with pale blue light, vials of glowing pink and green fluids, medical labels, creepy disturbing laboratory, high resolution",
       modelPrompt: "medical storage cabinet with jars, sterile containers, lab furniture",
       state: "冷藏中",
       interactions: [
@@ -310,7 +294,6 @@ export const SHELTER_GATE: LocationData = {
       id: "blast_door",
       name: "主铅合金闸门",
       description: "厚达三米的绝对隔绝装置。门外是辐射浓度致死的荒芜末日，而门内是你为她建造的变态伊甸园。这扇门是你维护绝望与疯狂的最后底线，将所有的道德与社会法则都挡在了外面。",
-      imagePrompt: "massive lead alloy blast door, yellow radiation hazard symbol, heavy deep industrial metal, oppressive scale, cinematic red warning light, extreme dystopia",
       modelPrompt: "heavy blast door, sci-fi gate, metallic, radiation symbol",
       state: "锁死: 无尽深渊",
       interactions: [
@@ -322,7 +305,6 @@ export const SHELTER_GATE: LocationData = {
       id: "comms_console",
       name: "广域通讯阵列",
       description: "一台布满灰尘的通讯台。这里很久没有接收到人类的信号了，只有死寂的静电白噪音。",
-      imagePrompt: "dusty communication console flashing silent red signal light, retro radio equipment, dark gritty texture, highly disturbing lonely atmosphere",
       modelPrompt: "retro sci-fi communication console, radio equipment",
       state: "持续接收死寂",
       interactions: [
@@ -334,7 +316,6 @@ export const SHELTER_GATE: LocationData = {
       id: "suit_locker",
       name: "抗辐射防护服柜",
       description: "衣柜里挂着一套沉重、磨损严重的重型防护服。你要外出寻找维持避难所运转的核心零件时，就必须穿上这厚重的金属棺材。",
-      imagePrompt: "open rusty metal locker, heavy lead hazmat suit hanging, brutal industrial texture, dark lighting, horror survival vibe",
       modelPrompt: "open metal locker with hazmat suit, game asset",
       state: "重压与深渊",
       interactions: [
@@ -366,7 +347,6 @@ export const SHELTER_POOL: LocationData = {
       id: "thermal_pool",
       name: "暧昧的恒温水池",
       description: "利用地热和服务器废热加热的深水池。水面升腾着白色的蒸汽。由于你们日以继夜的抵死索取，水慢慢浸染了一抹极其糜烂的浑浊色调。这方充斥着荷尔蒙气味的温水，仿佛是一个巨大的、温暖的人造子宫。",
-      imagePrompt: "steaming indoor pool, slightly cloudy water with white traces, wet tiled walls, naked female android body submerged gracefully, cinematic erotic lighting, heavy condensation dripping, highly intimate and taboo atmosphere",
       modelPrompt: "indoor pool structure, tiled walls, water surface, simple geometry",
       state: "恒温42°C",
       interactions: [
@@ -378,7 +358,6 @@ export const SHELTER_POOL: LocationData = {
       id: "cleaning_station",
       name: "深度清洁固定椅",
       description: "池边一个配有高压冲洗头与束缚带的金属清洗躺椅。它是你为了清理义体深层次因为超负荷交配而堆积的粘稠残留物而改造的。排水口常年散发着一股类似石楠花的挥之不去的气息。",
-      imagePrompt: "metal gynecological style chair by a pool, high pressure water hose, drainage grate stained with white fluid, slippery floor, hardcore clinical fetish aesthetic, industrial design, steam, leather restraint straps",
       modelPrompt: "medical washing chair with stirrups, industrial cleaning station, metal texture",
       state: "等待使用",
       interactions: [
@@ -390,7 +369,6 @@ export const SHELTER_POOL: LocationData = {
       id: "foggy_mirror",
       name: "满是手印的起雾镜子",
       description: "一面被水蒸汽彻底蒙住的大立镜。上面密密麻麻全是由于情欲和激烈体位而按压在上面的手掌印和抓痕。",
-      imagePrompt: "steamed up huge bathroom mirror, countless hand and finger traces sliding down foggy glass, blurry reflection of a pale naked man, highly erotic atmosphere, wet surface, condensation drips",
       modelPrompt: "bathroom mirror, foggy glass texture, wall mounted frame with handprints",
       state: "雾气弥漫",
       interactions: [
@@ -422,7 +400,6 @@ export const SHELTER_ARCHIVE: LocationData = {
       id: "prototype_pile",
       name: "报废义体堆积区",
       description: "角落里堆放着几十具残缺不全的人偶躯壳。它们为了极致模仿“瑶”而造，但都是触感或反应不合格的劣质品。破损的半透明硅胶外壳下裸露着精密的机械结构，这里弥漫着机油与合成润滑液混合的异常香味。",
-      imagePrompt: "sickening pile of broken android mannequins, missing melting limbs, completely hollow eyes, terrifying uncanny valley, dark corner, synthetic skin hanging, psychosexual horror aesthetic, 8k, highly detailed",
       modelPrompt: "broken android mannequin pile, horror style, torn synthetic skin",
       state: "死寂的凝视",
       interactions: [
@@ -434,7 +411,6 @@ export const SHELTER_ARCHIVE: LocationData = {
       id: "workbench_old",
       name: "义体调试台",
       description: "工作台上散落着电烙铁、合成皮肤粘合剂和情趣改造工具。桌面上的图纸全是关于如何完美模拟少女私密部位神经反馈的扭曲设计。这里是你将疯狂的占有欲落地的实验室。",
-      imagePrompt: "dark cluttered workbench, soldering iron, synthetic skin patches, disturbing blueprints of female anatomy, futuristic erotic modifications tools, dark oppressive lighting, psychosexual laboratory",
       modelPrompt: "wooden workbench, robotic and synthetic skin tools, sci-fi setup",
       state: "堆满图纸",
       interactions: [
@@ -446,7 +422,6 @@ export const SHELTER_ARCHIVE: LocationData = {
       id: "hanging_limb",
       name: "悬挂的仿生躯干",
       description: "天花板上的铁钩倒挂着一具仅有下半身的仿生躯体。这是你专门用来测试不同材质丝袜摩擦力和弹性反馈的单独模块，白色的丝袜边缘由于长期被你粗暴拉扯而起球走线。",
-      imagePrompt: "cybernetic female lower body hanging from a metal hook in ceiling, wearing torn white stockings, creepy laboratory setting, psychosexual horror",
       modelPrompt: "cybernetic legs hanging on hook, wearing torn stockings, horror prop",
       state: "无力摇晃",
       interactions: [
@@ -457,7 +432,6 @@ export const SHELTER_ARCHIVE: LocationData = {
       id: "memory_chip_station",
       name: "感官回放终端",
       description: "这个设备用于强行读取义体核心中保留的感官数据。全息屏上闪烁着警告，音频模块正循环播放着由于参数错误，而在测试交媾中使得早期义体发出的诡异、凄厉的娇喘声。",
-      imagePrompt: "terrifying cybernetic data terminal, memory chips plugged into sockets, flickering chaotic pink light, erotic audio visualization, biomechanical horror",
       modelPrompt: "chip reader terminal, sci-fi console",
       state: "循环错误音频",
       interactions: [
@@ -489,7 +463,6 @@ export const SHELTER_REACTOR: LocationData = {
       id: "fusion_core",
       name: "暴走的聚变引擎",
       description: "这颗勉强维持运转的人造太阳维系着整个避难所的生机。由于你将服务器的模拟算力和冷冻舱的功率全部推向了极限，现在引擎随时徘徊在过载融毁的边缘，散发出让人几乎窒息的炽热气浪。",
-      imagePrompt: "tokamak fusion reactor ring glowing blindingly unstable red and orange, melting magnetic coils, apocalyptic industrial sci-fi, terrifying energy core, high danger superheated environment",
       modelPrompt: "tokamak fusion reactor, torus shape, industrial machinery, intensely glowing core",
       state: "高温警告",
       interactions: [
@@ -501,7 +474,6 @@ export const SHELTER_REACTOR: LocationData = {
       id: "coolant_valve",
       name: "泄压闸门转轮",
       description: "巨大的红色金属转轮，已经被烤得通红。强压下的超温冷却液随时可能像高压水刃般劈开任何脆弱的活体。",
-      imagePrompt: "cherry red glowing industrial valve wheel, boiling paint peeling, superheated steam escaping under extreme pressure, lethal danger atmosphere, extreme heat distortion",
       modelPrompt: "cherry red glowing industrial valve wheel, melting metal texture, high heat",
       state: "超限高温",
       interactions: [
@@ -512,7 +484,6 @@ export const SHELTER_REACTOR: LocationData = {
       id: "iodine_cabinet",
       name: "辐射药品补给箱",
       description: "半挂在墙上的医疗急救柜。里面的药剂经历了极度高温环境，有些已经变色变质。",
-      imagePrompt: "smashed open metal medicine cabinet on the wall, melted pill packs, vials of glowing serum, bleak brutal survival scene",
       modelPrompt: "smashed metal medicine cabinet, decayed industrial props",
       state: "半毁损",
       interactions: [
@@ -544,7 +515,6 @@ export const SHELTER_SISTER_ROOM: LocationData = {
       id: "diary_desk",
       name: "妹妹的书桌",
       description: "白色的欧式书桌勉强保持着十年前她还在上学时的样子。但如果走近仔细看，桌脚和边缘布满了你在极度压抑下绝望发泄时留下的抓痕和斑驳干涸的印记。书桌中央摊开着作业本，纸张发黄，字里行间充斥着一种令人毛骨悚然的隐秘性窥视的回忆。",
-      imagePrompt: "white vintage desk stained with faded obsessive traces, open notebook with yellowed pages, faint scratch marks on wood, dust motes in sunbeam, disturbing taboo atmosphere, close up, dried flower pressed between pages",
       modelPrompt: "vintage white desk, open notebook, faint marks, nostalgic furniture",
       state: "尘封与不堪",
       interactions: [
@@ -556,7 +526,6 @@ export const SHELTER_SISTER_ROOM: LocationData = {
       id: "music_box",
       name: "破损走调的八音盒",
       description: "一个精致的木雕八音盒，盖子上刻着两只相互交缠的飞蛾——那是在你逐渐疯癫的岁月里自己用刀片改刻的。发条已经快断了，里面的齿轮粘上了灰尘。",
-      imagePrompt: "wooden music box, carved mating moths on lid, delicate and rusted mechanism inside, golden gears, warm disturbing light, nostalgic psychosexual macro detail, dust particles",
       modelPrompt: "wooden music box, open lid, rusted mechanical gears, creepy small prop",
       state: "走调",
       interactions: [
@@ -568,7 +537,6 @@ export const SHELTER_SISTER_ROOM: LocationData = {
       id: "wardrobe",
       name: "散发幽怨气息的衣柜",
       description: "衣柜里面挂满了她中学时代的衣服：水手服、白衬衫、还有她贴身的粉色蕾丝内衣。这么多年过去，这里已经成了你每当寂寞得发狂时唯一流连忘返的私密神龛，衣服上不仅沉淀了时光的霉味，更被你无数次拿它们疯狂索取时留下的气息所深深刻印。",
-      imagePrompt: "open wardrobe, nostalgic school uniforms hanging, heavily stained lace underwear in corner, disturbing dark undertones, taboo fetish lighting, intimate and invasive psychological space",
       modelPrompt: "open wardrobe cabinet, hanging nostalgia clothes, creepy wooden furniture",
       state: "禁忌神龛",
       interactions: [
@@ -581,7 +549,6 @@ export const SHELTER_SISTER_ROOM: LocationData = {
       id: "full_mirror",
       name: "布满裂痕的全身镜",
       description: "斜靠在墙角的全身镜，边缘贴着曾经青春期的大头贴。镜面上有几道深深的蛛网状裂痕，那是你某次在压抑窒息的环境中濒临崩溃而一拳砸出的。",
-      imagePrompt: "full length mirror with shattered pattern, creepy sticker photo booth pictures on frame, blurry reflection of an obsessed desperate man, dusty dark room background, psychological horror",
       modelPrompt: "full length standing mirror, broken glass, wooden frame, disturbing texture",
       state: "破碎且倒影扭曲",
       interactions: [
@@ -614,7 +581,7 @@ export const SHELTER_SHRINE: LocationData = {
             name: "痴迷照片墙",
             description: "整整一面墙，密密麻麻贴满了你在灾难发生前偷拍她的照片。有她洗澡时模糊的背影、换衣服时半裸的定格，甚至有她熟睡时的近距离怼脸特写。每一张照片的边缘都被你用手指摩挲得起毛，上面斑驳地残留着你在漫长幽闭岁月里凝视它们时留下的痕迹。角落里还用图钉固定着几根属于她的柔软发丝。",
             state: "偏执固定",
-            imagePrompt: "A close-up of a disturbing wall covered in voyeuristic photos of a young girl. The photos are pinned heavily, with edges worn and stained with disturbing traces of obsession. Red pins hold clumps of hair. Creepy, obsessive, psychological horror, realistic textures.",
+            modelPrompt: "wall section covered with pinned photographs and notes, cluttered paper textures, creepy shrine prop, low poly",
             interactions: [
                 {
                     label: "凝视被发现偷拍的瞬间",
@@ -636,7 +603,7 @@ export const SHELTER_SHRINE: LocationData = {
             name: "秘密铁盒",
             description: "在神龛的最下方，藏着一个生锈的小铁盒。锁扣被你曾经粗暴地撬开过。在这个狭小的空间里，它仿佛是保存了过去的潘多拉魔盒。",
             state: "半掩藏",
-            imagePrompt: "A small, heavily rusted iron box sitting on the floor in a dark corner. The latch is violently broken and scratched. Close-up, dark and eerie lighting, psychological horror prop.",
+            modelPrompt: "small rusted iron box, broken latch, scratched metal texture, low poly prop",
             interactions: [
                 {
                     label: "偷阅日记",
@@ -652,7 +619,7 @@ export const SHELTER_SHRINE: LocationData = {
             name: "禁忌祭坛",
             description: "在照片墙下方被临时充作祭坛的矮桌上，层叠堆放着属于她的旧内裤。纯棉的、带有蕾丝花边的...上面沉积着岁月发酵后的气味和你漫长避难所岁月中无数次拿它们自渎留下的干硬痕迹。空气中弥漫着压抑到令人窒息的私密荷尔蒙气味的死寂。",
             state: "原状供奉",
-            imagePrompt: "A disturbing makeshift altar on a low table piled high with various stolen female underwear. Stains, wear, and traces of disturbing obsession are visible on the fabrics. Dimly lit, creepy environment, highly psychological horror.",
+            modelPrompt: "low wooden table with piled folded fabric, makeshift altar, dim shrine prop, low poly",
             interactions: [
                 {
                     label: "疯狂宣泄",
@@ -695,7 +662,6 @@ export const SHELTER_COCOON: LocationData = {
       id: "cocoon_sarcophagus",
       name: "琥珀维生茧棺",
       description: "透明的垂直悬浮舱里，真正的瑶赤裸悬浮在不断循环的琥珀色气溶胶雾中。那些细如发丝的维生管线和神经监测丝从她身体各处穿入又穿出——颈侧、锁骨下、腹部、大腿内侧——像一张金色的蛛网将她固定在半梦半醒的边缘。她的病已经被实验性抑制剂治愈——但代价是永久依赖这种特定空气成分。只要离开这间密闭舱室超过47分钟，体液就会开始不可逆地结晶，她会在剧痛中重新变成一座会呼吸的琥珀雕像。你每天都会打开侧门，把她抱出来，在旁边的解剖台上疯狂享用她。而她只会用湿润的、近乎虔诚的眼神看着你，任你肢解、贯穿、剖开。舱体内壁凝结着细密的水珠，混合着她的体温和气溶胶的甜腻香气，形成一种令人窒息的暧昧氛围。",
-      imagePrompt: "vertical transparent medical sarcophagus, naked pale teenage girl suspended in golden aerosol mist, countless ultra-thin tubes piercing skin at neck collarbone abdomen inner thighs, surgical monitoring wires, amber surgical light, heavy condensation droplets on glass, horror-erotic clinical aesthetic, claustrophobic framing",
       modelPrompt: "sci-fi medical suspension pod, glass cylinder, internal mist effect, glowing amber light",
       state: "稳定悬浮中 | 结晶化风险：2.3%",
       interactions: [
@@ -748,7 +714,6 @@ export const SHELTER_COCOON: LocationData = {
       id: "dissection_table",
       name: "沾血解剖台",
       description: "紧挨着茧棺的宽大金属手术台，边缘布满干涸的血迹和黏液。台面上散落着各种精细工具：微型骨锯、血管夹、器官拉钩、神经探针...这里是你每天把她从茧里抱出来、尽情肢解与侵犯的祭坛。她每次被放回舱里时，身体都会被重新缝合、接驳，但那些伤口留下的浅浅疤痕却成了你最痴迷的收藏。台面下方的排水槽散发着混合了消毒液、血液和体液的复杂气味，那是这个密闭空间里独有的禁忌香气。",
-      imagePrompt: "bloodstained stainless steel dissection table, scattered surgical tools, fresh and dried bodily fluids, overhead surgical lamp casting harsh shadows, clinical horror-erotic atmosphere",
       modelPrompt: "surgical dissection table, metal surface, medical tools",
       state: "等待下一场仪式 | 上次使用：2小时前",
       interactions: [
@@ -783,7 +748,6 @@ export const SHELTER_COCOON: LocationData = {
       id: "monitoring_system",
       name: "生命体征监控系统",
       description: "墙上的多屏监控系统实时显示着她的各项生命指标：心率、血压、体温、结晶化风险指数、气溶胶浓度...每一个数字都在提醒你，她的生命完全掌握在你手中。屏幕下方还有一个倒计时器，显示着她离开茧棺后的剩余安全时间。",
-      imagePrompt: "futuristic medical monitoring screens on wall, vital signs graphs and numbers, countdown timer in red, clinical interface, dim lighting, sci-fi medical equipment",
       modelPrompt: "medical monitoring system, wall mounted screens, futuristic interface",
       state: "实时监控中",
       interactions: [
@@ -803,7 +767,6 @@ export const SHELTER_COCOON: LocationData = {
       id: "specimen_storage",
       name: "组织标本冷藏柜",
       description: "角落里的医用冷藏柜，里面保存着你从她身上取下的各种'纪念品'——一小瓶血液、几根头发、一片指甲、甚至还有上周切下的一小块皮肤组织。每一个标本都被精心保存在标注了日期的玻璃瓶里。这是你病态占有欲的另一种表现形式——即使她的身体会在气溶胶中重生，你也要留下一些永久的证据。",
-      imagePrompt: "medical refrigerator with glass specimen jars, preserved tissue samples, blood vials, hair strands in containers, clinical labels with dates, creepy collection, cold blue light",
       modelPrompt: "medical refrigerator cabinet, glass jars, specimen storage",
       state: "冷藏保存中 | 温度：-4°C",
       interactions: [
@@ -868,7 +831,6 @@ export const SHELTER_ABYSS: LocationData = {
       id: "real_yao",
       name: "瑶",
       description: "她坐在房间中央柔软的大床上，穿着一件简单的白色连衣裙。她的皮肤健康而红润，没有任何管线、没有任何伤痕，呼吸平稳自然。她已经被完全治愈了——三年前就治愈了。当她看向你时，眼神清澈而复杂，那里有爱意、有理解、也有一种超越常人的平静接纳。她知道上面发生的一切。她允许了一切。",
-      imagePrompt: "beautiful healthy teenage girl sitting on white bed, wearing simple white dress, perfect skin without any scars or tubes, clear intelligent eyes with complex emotions, warm soft lighting, peaceful but disturbing atmosphere, photorealistic, psychological depth",
       modelPrompt: "teenage girl character sitting on bed, white dress, healthy appearance, peaceful pose",
       state: "完全健康 | 意识清醒",
       interactions: [
@@ -915,7 +877,6 @@ export const SHELTER_ABYSS: LocationData = {
       id: "clone_pods",
       name: "克隆体培养舱阵列",
       description: "房间一侧整齐排列着十二个透明的培养舱，每一个里面都悬浮着一个和瑶一模一样的赤裸身体。她们处于深度休眠状态，等待着被激活、被送到上层、被你使用、被你毁坏、然后被回收重生。这是一条完整的生产线——生产痛苦、生产快感、生产禁忌之爱的生产线。",
-      imagePrompt: "rows of transparent cryo-pods containing identical naked sleeping girls, soft blue bioluminescent liquid, clinical perfection, disturbing mass production aesthetic, sci-fi cloning facility, sterile white environment, 8k detail",
       modelPrompt: "sci-fi cloning pods array, transparent cylinders, sleeping figures inside, futuristic medical facility",
       state: "12个克隆体待命 | 3个正在上层使用中",
       interactions: [
@@ -942,7 +903,6 @@ export const SHELTER_ABYSS: LocationData = {
       id: "consciousness_backup",
       name: "意识备份系统",
       description: "房间中央的巨大服务器阵列，存储着瑶的完整意识模板。屏幕上滚动着无数行神经数据流，那是她的思想、她的记忆、她的灵魂被数字化后的形态。只要这个系统还在运行，她就可以无限复制自己，创造无数个'瑶'来满足你的一切需求。",
-      imagePrompt: "massive server array with holographic screens showing neural data streams and consciousness patterns, glowing blue and white lights, brain scan visualizations, futuristic AI consciousness backup system, cyberpunk aesthetic, 8k technical detail",
       modelPrompt: "futuristic server room, holographic displays, neural network visualization, sci-fi computer equipment",
       state: "运行中 | 已备份意识：1个主模板 + 15个变体",
       interactions: [
@@ -972,7 +932,6 @@ export const SHELTER_ABYSS: LocationData = {
       id: "medical_records",
       name: "完整医疗档案",
       description: "墙上的显示屏展示着瑶从发病到治愈的完整医疗记录。那些你以为还在进行的'实验性治疗'，其实三年前就已经成功了。所有的数据都在证明一个残酷的真相：你这三年来的所有努力、所有愧疚、所有疯狂，都建立在一个她精心维持的谎言之上。",
-      imagePrompt: "medical display screens showing complete recovery data, graphs indicating successful treatment, before and after brain scans, clinical documentation, cold blue medical interface lighting",
       modelPrompt: "medical display monitors, health data visualization, clinical interface",
       state: "档案完整 | 治愈日期：第387天",
       interactions: [
@@ -1002,7 +961,6 @@ export const SHELTER_ABYSS: LocationData = {
       id: "central_bed",
       name: "真实的栖息之所",
       description: "房间中央的大床，纯白的床单散发着淡淡的清香。这里没有血迹、没有体液、没有任何暴力的痕迹。这是真正的瑶的居所，也是你可以卸下所有伪装、回归纯粹的地方。床头柜上放着一本日记，记录着她这三年来在这里独自等待的每一天。",
-      imagePrompt: "pristine white bed with soft pillows and clean sheets, warm gentle lighting, peaceful sanctuary atmosphere, bedside table with diary, contrasting sharply with the horror above, safe haven aesthetic",
       modelPrompt: "comfortable double bed, white bedding, peaceful bedroom furniture",
       state: "等待着你的归来",
       interactions: [

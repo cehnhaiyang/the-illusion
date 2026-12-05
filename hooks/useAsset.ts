@@ -24,7 +24,6 @@ interface UseAssetReturn {
   isGenerating: boolean;
   generateImageForMessage: (messageId: string, prompt: string) => Promise<void>;
   generateCurrentLocationImage: () => Promise<void>;
-  generateInteractableImage: (interactableId: string) => Promise<void>;
   generateInteractableModel: (interactableId: string) => Promise<void>;
 }
 
@@ -166,46 +165,6 @@ export function useAsset({
     }
   }, [gameStatus.currentLocation, addAsset, updateStatus, getActiveImageKey]);
 
-  /** 生成交互物体的 2D 图像 */
-  const generateInteractableImage = useCallback(async (interactableId: string) => {
-    const currentLoc = gameStatus.worldMap[gameStatus.currentLocation];
-    const interactable = currentLoc.interactables?.find(i => i.id === interactableId);
-
-    if (!interactable?.imagePrompt) {
-      console.warn("[Asset] 物体不存在或缺少 imagePrompt");
-      return;
-    }
-
-    AudioService.playClick();
-
-    try {
-      const imageUrl = await AiService.generateImage(interactable.imagePrompt, getActiveImageKey());
-
-      const newInteractables = currentLoc.interactables.map(i =>
-        i.id === interactableId ? { ...i, imageUrl } : i
-      );
-      const updatedLocation = { ...currentLoc, interactables: newInteractables };
-
-      addAsset({
-        type: 'interactable',
-        targetId: interactableId,
-        assetType: '2d',
-        url: imageUrl,
-        prompt: interactable.imagePrompt
-      });
-
-      updateStatus({
-        worldMap: { [updatedLocation.id]: updatedLocation }
-      });
-
-      AudioService.playCheckResult(true);
-    } catch (e) {
-      console.error("[Asset] 生成物体图像失败", e);
-      AudioService.playCheckResult(false);
-      throw e;
-    }
-  }, [gameStatus.currentLocation, updateStatus, addAsset, getActiveImageKey]);
-
   /** 生成交互物体的 3D 模型 (Tripo) */
   const generateInteractableModel = useCallback(async (interactableId: string) => {
     const currentLoc = gameStatus.worldMap[gameStatus.currentLocation];
@@ -268,7 +227,6 @@ export function useAsset({
     isGenerating,
     generateImageForMessage,
     generateCurrentLocationImage,
-    generateInteractableImage,
     generateInteractableModel
   };
 }

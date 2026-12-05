@@ -131,6 +131,42 @@ async function handleTripoGeneration(apiKey, prompt) {
 }
 
 // 注册 IPC 监听
+ipcMain.handle('ai:chat-completions', async (event, { url, apiKey, payload }) => {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const text = await response.text();
+    let data = null;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      data = null;
+    }
+
+    return {
+      ok: response.ok,
+      status: response.status,
+      data,
+      rawError: !response.ok ? (data?.error?.message || text.slice(0, 300) || '未知错误') : undefined
+    };
+  } catch (error) {
+    console.error('[Main] AI Chat Completions Error:', error);
+    return {
+      ok: false,
+      status: 0,
+      data: null,
+      rawError: error?.message || String(error)
+    };
+  }
+});
+
 ipcMain.handle('tripo:generate', async (event, { apiKey, prompt }) => {
   try {
     const modelUrl = await handleTripoGeneration(apiKey, prompt);

@@ -6,7 +6,7 @@ import {
     CheckCircle2, ArrowRight, Eye, MousePointer2, Search, Hand, Loader2,
     Lock, Unlock, Plus, Trash2, ChevronDown, ChevronUp, X
 } from 'lucide-react';
-import { AppSettings, GameStatus, ActionLog, LocationExit, Interaction, Interactable, Item } from '../../meta/interface';
+import { AppSettings, ProviderConfig, GameStatus, ActionLog, LocationExit, Interaction, Interactable, Item } from '../../meta/interface';
 import { ViewMode } from '../../meta/type';
 
 // =============================================================================
@@ -275,11 +275,9 @@ interface DisplayProps {
     onLocalInteract: (objId: string, interaction: Interaction) => void;
 
     onGenerateLocationImage?: () => Promise<void>;
-    onGenerateInteractableImage?: (id: string) => Promise<void>;
     onGenerateInteractableModel?: (id: string) => Promise<void>;
 
     isGeneratingLocationImg?: boolean;
-    generatingImgIds?: Set<string>;
     generating3DIds?: Set<string>;
 }
 
@@ -352,12 +350,10 @@ const INTERACTABLE_STATE_STYLE: Record<string, string> = {
 const InteractableCard: React.FC<{
     obj: Interactable;
     inventory: Item[];
-    isImgGen: boolean;
     is3DGen: boolean;
-    onGenerateInteractableImage?: (id: string) => Promise<void>;
     onGenerateInteractableModel?: (id: string) => Promise<void>;
     onLocalInteract: (objId: string, interaction: Interaction) => void;
-}> = ({ obj, inventory, isImgGen, is3DGen, onGenerateInteractableImage, onGenerateInteractableModel, onLocalInteract }) => {
+}> = ({ obj, inventory, is3DGen, onGenerateInteractableModel, onLocalInteract }) => {
     const stateStyle = INTERACTABLE_STATE_STYLE[obj.state] || 'bg-gray-800/30 border-gray-600/30 text-gray-400';
 
     return (
@@ -365,18 +361,6 @@ const InteractableCard: React.FC<{
             <div className="flex justify-between items-start mb-2">
                 <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-gray-200">{obj.name}</span>
-
-                    {!obj.imageUrl && obj.imagePrompt && onGenerateInteractableImage && (
-                        <button
-                            onClick={() => onGenerateInteractableImage(obj.id)}
-                            disabled={isImgGen}
-                            className={`text-gray-600 hover:text-primary-400 transition-colors disabled:opacity-50 ${FOCUS_RING}`}
-                            title="生成2D图像"
-                            aria-label="生成2D图像"
-                        >
-                            {isImgGen ? <Loader2 size={12} className="animate-spin" /> : <ImageIcon size={12} />}
-                        </button>
-                    )}
 
                     {!obj.modelUrl && obj.modelPrompt && onGenerateInteractableModel && (
                         <button
@@ -395,7 +379,7 @@ const InteractableCard: React.FC<{
                 </span>
             </div>
 
-            {obj.modelUrl ? (
+            {obj.modelUrl && (
                 <div className="mb-3 rounded overflow-hidden border border-gray-700/50 bg-black/50 aspect-square relative">
                     {/* @ts-ignore - model-viewer 是自定义元素 */}
                     <model-viewer
@@ -409,11 +393,7 @@ const InteractableCard: React.FC<{
                     />
                     <div className="absolute top-1 right-1 px-1.5 py-0.5 bg-emerald-900/80 text-emerald-200 text-[9px] rounded font-bold">3D</div>
                 </div>
-            ) : obj.imageUrl ? (
-                <div className="mb-3 rounded overflow-hidden border border-gray-700/50">
-                    <img src={obj.imageUrl} alt={obj.name} className="w-full h-auto block opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-            ) : null}
+            )}
 
             <p className="text-[10px] text-gray-500 mb-3 leading-relaxed transition-all duration-300 line-clamp-2 group-hover:line-clamp-none group-hover:text-gray-400">
                 {obj.description}
@@ -456,6 +436,34 @@ const InteractableCard: React.FC<{
 // AI 模型 / Provider 设置面板
 // =============================================================================
 
+const PROVIDER_LABELS: Record<string, string> = {
+    agent2api: 'Agent2API',
+    pollinations: 'Pollinations (Flux)',
+    tripo: 'Tripo AI',
+};
+
+const formatProviderLabel = (name: string): string =>
+    PROVIDER_LABELS[name.toLowerCase()] || (name ? name.charAt(0).toUpperCase() + name.slice(1) : '');
+
+const getProvidersByModality = (
+    settings: AppSettings,
+    modality: 'text' | 'image' | 'threeD'
+): ProviderConfig[] => {
+    if (modality === 'image') return settings.image.providers;
+    return settings[modality];
+};
+
+const setProvidersByModality = (
+    settings: AppSettings,
+    modality: 'text' | 'image' | 'threeD',
+    providers: ProviderConfig[]
+): AppSettings => {
+    if (modality === 'image') {
+        return { ...settings, image: { ...settings.image, providers } };
+    }
+    return { ...settings, [modality]: providers };
+};
+
 const ModelProviderSettings: React.FC<{
     modality: 'text' | 'image' | 'threeD';
     localSettings: AppSettings;
@@ -465,23 +473,26 @@ const ModelProviderSettings: React.FC<{
     showModelId?: boolean;
     extraContent?: React.ReactNode;
 }> = ({ modality, localSettings, updateLocal, providerOptions, canChangeProvider = true, showModelId = false, extraContent }) => {
-    const modalState = localSettings[modality] as any;
-    const activeProvider = modalState.activeProvider;
-    const activeConf = modalState.providers[activeProvider] || { apiKey: [], model: [] };
+    const providers = getProvidersByModality(localSettings, modality);
+    const activeConf: ProviderConfig = providers[0] || { name: '', apiKey: [], model: [] };
+    const activeProvider = activeConf.name;
 
-    const updateConf = (updater: (conf: any) => any) => {
+    const handleProviderChange = (selectedName: string) => {
         updateLocal(s => {
-            const mState = s[modality] as any;
-            return {
-                ...s,
-                [modality]: {
-                    ...mState,
-                    providers: {
-                        ...mState.providers,
-                        [activeProvider]: updater(mState.providers[activeProvider] || { apiKey: [], model: [] })
-                    }
-                }
-            };
+            const list = getProvidersByModality(s, modality);
+            const idx = list.findIndex(p => p.name === selectedName);
+            if (idx <= 0) return s;
+            const reordered = [list[idx], ...list.slice(0, idx), ...list.slice(idx + 1)];
+            return setProvidersByModality(s, modality, reordered);
+        });
+    };
+
+    const updateConf = (updater: (conf: ProviderConfig) => ProviderConfig) => {
+        updateLocal(s => {
+            const list = getProvidersByModality(s, modality);
+            if (list.length === 0) return s;
+            const nextList = [updater(list[0]), ...list.slice(1)];
+            return setProvidersByModality(s, modality, nextList);
         });
     };
 
@@ -492,7 +503,7 @@ const ModelProviderSettings: React.FC<{
                 <select
                     disabled={!canChangeProvider}
                     value={activeProvider}
-                    onChange={(e) => updateLocal(s => ({ ...s, [modality]: { ...(s[modality] as any), activeProvider: e.target.value } }))}
+                    onChange={(e) => handleProviderChange(e.target.value)}
                     className={`w-full bg-gray-950 border border-gray-800 rounded px-2 py-1.5 text-xs text-gray-300 outline-none ${FOCUS_RING} ${canChangeProvider ? 'focus:border-primary-500' : 'cursor-not-allowed text-gray-500'}`}
                 >
                     {providerOptions.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}
@@ -503,14 +514,14 @@ const ModelProviderSettings: React.FC<{
                 <div className="flex justify-between items-center">
                     <label className="text-[10px] text-gray-500 font-bold">{activeProvider.toUpperCase()} API KEYS</label>
                     <button
-                        onClick={() => updateConf(c => ({ ...c, apiKey: [...(c.apiKey || []), ''] }))}
+                        onClick={() => updateConf(c => ({ ...c, apiKey: [...c.apiKey, ''] }))}
                         className={`p-1 hover:bg-gray-800 rounded text-gray-400 hover:text-primary-500 transition-colors ${FOCUS_RING}`}
                         aria-label="新增 API Key"
                     >
                         <Plus size={12} />
                     </button>
                 </div>
-                {(activeConf.apiKey?.length ? activeConf.apiKey : ['']).map((key: string, index: number) => (
+                {(activeConf.apiKey.length ? activeConf.apiKey : ['']).map((key: string, index: number) => (
                     <div key={index} className="flex gap-2">
                         <input
                             type="password"
@@ -518,7 +529,7 @@ const ModelProviderSettings: React.FC<{
                             onChange={(e) => {
                                 const val = e.target.value;
                                 updateConf(c => {
-                                    const keys = [...(c.apiKey || [''])];
+                                    const keys = c.apiKey.length ? [...c.apiKey] : [''];
                                     keys[index] = val;
                                     return { ...c, apiKey: keys };
                                 });
@@ -529,7 +540,7 @@ const ModelProviderSettings: React.FC<{
                         <button
                             onClick={() => {
                                 updateConf(c => {
-                                    const keys = [...(c.apiKey || [''])];
+                                    const keys = c.apiKey.length ? [...c.apiKey] : [''];
                                     if (keys.length > 1) keys.splice(index, 1);
                                     else keys[0] = '';
                                     return { ...c, apiKey: keys };
@@ -548,14 +559,17 @@ const ModelProviderSettings: React.FC<{
                 <div className="flex flex-col gap-1">
                     <label className="text-[10px] text-gray-500 font-bold">MODEL ID</label>
                     <select
-                        value={activeConf.model?.[0] || ''}
+                        value={activeConf.model[0] || ''}
                         onChange={(e) => {
                             const val = e.target.value;
-                            updateConf(c => ({ ...c, model: [val] }));
+                            updateConf(c => ({
+                                ...c,
+                                model: [val, ...c.model.filter(m => m !== val)]
+                            }));
                         }}
                         className={`w-full bg-gray-950 border border-gray-800 rounded px-2 py-1.5 text-xs text-gray-300 outline-none focus:border-primary-500 ${FOCUS_RING}`}
                     >
-                        {(activeConf.model || []).map((modelId: string) => <option key={modelId} value={modelId}>{modelId}</option>)}
+                        {activeConf.model.map((modelId: string) => <option key={modelId} value={modelId}>{modelId}</option>)}
                     </select>
                 </div>
             )}
@@ -604,10 +618,8 @@ export const Display: React.FC<DisplayProps> = ({
     onInteract,
     onLocalInteract,
     onGenerateLocationImage,
-    onGenerateInteractableImage,
     onGenerateInteractableModel,
     isGeneratingLocationImg = false,
-    generatingImgIds = new Set(),
     generating3DIds = new Set()
 }) => {
     // === Settings 表单状态（纯 UI 状态，保留在组件内） ===
@@ -783,9 +795,7 @@ export const Display: React.FC<DisplayProps> = ({
                                                 key={obj.id}
                                                 obj={obj}
                                                 inventory={inventory}
-                                                isImgGen={generatingImgIds.has(obj.id)}
                                                 is3DGen={generating3DIds.has(obj.id)}
-                                                onGenerateInteractableImage={onGenerateInteractableImage}
                                                 onGenerateInteractableModel={onGenerateInteractableModel}
                                                 onLocalInteract={onLocalInteract}
                                             />
@@ -914,10 +924,11 @@ export const Display: React.FC<DisplayProps> = ({
                                     modality="text"
                                     localSettings={localSettings}
                                     updateLocal={updateLocal}
-                                    providerOptions={Object.keys(localSettings.text.providers).map(p => ({
-                                        value: p,
-                                        label: p.toLowerCase() === 'chat2api' ? 'Chat2API' : p.charAt(0).toUpperCase() + p.slice(1)
+                                    providerOptions={localSettings.text.map(p => ({
+                                        value: p.name,
+                                        label: formatProviderLabel(p.name)
                                     }))}
+                                    canChangeProvider={localSettings.text.length > 1}
                                     showModelId={true}
                                 />
                             )}
@@ -927,8 +938,11 @@ export const Display: React.FC<DisplayProps> = ({
                                     modality="image"
                                     localSettings={localSettings}
                                     updateLocal={updateLocal}
-                                    providerOptions={[{ value: 'pollinations', label: 'Pollinations (Flux)' }]}
-                                    canChangeProvider={false}
+                                    providerOptions={localSettings.image.providers.map(p => ({
+                                        value: p.name,
+                                        label: formatProviderLabel(p.name)
+                                    }))}
+                                    canChangeProvider={localSettings.image.providers.length > 1}
                                     extraContent={
                                         <label className="flex items-center gap-2 cursor-pointer group mt-2">
                                             <input
@@ -948,8 +962,11 @@ export const Display: React.FC<DisplayProps> = ({
                                     modality="threeD"
                                     localSettings={localSettings}
                                     updateLocal={updateLocal}
-                                    providerOptions={[{ value: 'tripo', label: 'Tripo AI' }]}
-                                    canChangeProvider={false}
+                                    providerOptions={localSettings.threeD.map(p => ({
+                                        value: p.name,
+                                        label: formatProviderLabel(p.name)
+                                    }))}
+                                    canChangeProvider={localSettings.threeD.length > 1}
                                     extraContent={<div className="text-[10px] text-gray-500 italic">* Generates .glb models from interactables.</div>}
                                 />
                             )}

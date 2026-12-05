@@ -10,19 +10,12 @@ import { Role } from './type';
  */
 export interface AppSettings {
     proxyEndpoint: string;
-    text: {
-        activeProvider: 'groq' | 'google' | 'chat2api';
-        providers: { groq: ProviderConfig; google: ProviderConfig; chat2api: ProviderConfig };
-    };
+    text: ProviderConfig[]
     image: {
-        activeProvider: 'pollinations';
-        autoGeneration: boolean;
-        providers: { pollinations: ProviderConfig };
-    };
-    threeD: {
-        activeProvider: 'tripo';
-        providers: { tripo: ProviderConfig };
-    };
+        autoGeneration: boolean
+        providers: ProviderConfig[]
+    }
+    threeD: ProviderConfig[]
     isMuted: boolean;
     volume: number;
     brightness: number;
@@ -60,9 +53,7 @@ export interface Interactable {
     state: string;             // 当前逻辑状态 (e.g. "开启", "锁定", "半损毁")
     interactions: Interaction[];
 
-    imagePrompt?: string;      // 用于生成 2D 图像的 AI 提示词
     modelPrompt?: string;      // 用于生成 3D 模型的 AI 提示词
-    imageUrl?: string;         // 已生成的 2D 资产 URL
     modelUrl?: string;         // 已生成的 3D 资产 URL (GLB 格式)
 }
 
@@ -264,8 +255,9 @@ export interface Scenario {
 // =============================================================================
 
 export interface ProviderConfig {
-    model: string[]
+    name: string
     apiKey: string[]
+    model: string[]
 }
 
 export interface ThemeConfig {
@@ -294,7 +286,3 @@ export interface EditorBuffer {
     isDirty: boolean;
 }
 
-export interface ModelConfig {
-    id: string;
-    provider: 'groq' | 'google' | 'chat2api';
-}

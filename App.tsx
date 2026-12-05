@@ -11,7 +11,8 @@ export const App: React.FC = () => {
   const {
     // 配置
     settings,
-    onUpdateSettings,
+    updateSettings,
+    getActiveTextKeys,
     isSettingsOpen,
     openSettings,
     closeSettings,
@@ -28,10 +29,8 @@ export const App: React.FC = () => {
 
     // AI 生成
     isGeneratingLocationImg,
-    generatingImgIds,
     generating3DIds,
     handleGenerateLocationImage,
-    handleGenerateInteractableImg,
     handleGenerateInteractable3D,
 
     // 渲染
@@ -103,12 +102,7 @@ export const App: React.FC = () => {
     try {
       await sendMessage(text);
     } catch (error) {
-      // 检查当前 Text Provider Key 是否存在
-      const activeProvider = settings.text.activeProvider;
-      // @ts-ignore
-      const hasKey = !!settings.text.providers[activeProvider]?.apiKey;
-
-      if (!hasKey) {
+      if (getActiveTextKeys().length === 0) {
         openSettings();
       }
     }
@@ -143,10 +137,9 @@ export const App: React.FC = () => {
         }
       );
     } catch (error) {
-      const activeProvider = settings.text.activeProvider;
-      // @ts-ignore
-      const hasKey = !!settings.text.providers[activeProvider]?.apiKey;
-      if (!hasKey) openSettings();
+      if (getActiveTextKeys().length === 0) {
+        openSettings();
+      }
     }
   };
 
@@ -306,7 +299,7 @@ export const App: React.FC = () => {
                 onCloseSettings={closeSettings}
 
                 settings={settings}
-                onUpdateSettings={onUpdateSettings}
+                onUpdateSettings={updateSettings}
 
                 onExportSave={exportSave}
                 onImportSave={importSave}
@@ -317,10 +310,8 @@ export const App: React.FC = () => {
                 onInteract={handleSend}
                 onLocalInteract={handleLocalInteraction}
                 onGenerateLocationImage={handleGenerateLocationImage}
-                onGenerateInteractableImage={handleGenerateInteractableImg}
                 onGenerateInteractableModel={handleGenerateInteractable3D}
                 isGeneratingLocationImg={isGeneratingLocationImg}
-                generatingImgIds={generatingImgIds}
                 generating3DIds={generating3DIds}
               />
             </div>

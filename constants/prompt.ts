@@ -33,7 +33,7 @@ export const SYSTEM_PROMPT = `
 ## 3. 视觉资产工程
 
 - 地点：每个新地点必须有高质量的 "visualPrompt"（英文），描述光照、风格（cinematic/cyberpunk/horror 等）、关键视觉元素、构图和氛围。
-- 可交互物体：应有 "imagePrompt"（2D 特写）和 "modelPrompt"（3D low-poly 风格）。
+- 可交互物体：应有 "modelPrompt"（3D low-poly 风格）。
 - 主题色：通过 "theme.primaryColor"（Hex）匹配当前场景氛围。例如：末日→暗红(#8B0000)、赛博→霓虹紫(#a78bfa)、森林→深翠(#065f46)、废墟→锈橙(#c2410c)。
 
 ## 4. 交互设计规范

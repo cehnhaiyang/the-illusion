@@ -6,7 +6,6 @@ import { AudioService } from '../services';
 interface UseAiGenerationProps {
   updateStatus: (updates: Partial<GameStatus>) => void;
   generateCurrentLocationImage: () => Promise<void>;
-  generateInteractableImage: (id: string) => Promise<void>;
   generateInteractableModel: (id: string) => Promise<void>;
 }
 
@@ -19,17 +18,14 @@ interface UseAiGenerationReturn {
 
   // 生成状态
   isGeneratingLocationImg: boolean;
-  generatingImgIds: Set<string>;
   generating3DIds: Set<string>;
   handleGenerateLocationImage: () => Promise<void>;
-  handleGenerateInteractableImg: (id: string) => Promise<void>;
   handleGenerateInteractable3D: (id: string) => Promise<void>;
 }
 
 export function useAiGeneration({
   updateStatus,
   generateCurrentLocationImage,
-  generateInteractableImage,
   generateInteractableModel
 }: UseAiGenerationProps): UseAiGenerationReturn {
 
@@ -42,7 +38,6 @@ export function useAiGeneration({
   // 生成状态
   // ==========================================
   const [isGeneratingLocationImg, setIsGeneratingLocationImg] = useState(false);
-  const [generatingImgIds, setGeneratingImgIds] = useState<Set<string>>(new Set());
   const [generating3DIds, setGenerating3DIds] = useState<Set<string>>(new Set());
 
   // ==========================================
@@ -188,27 +183,6 @@ export function useAiGeneration({
   }, [generateCurrentLocationImage]);
 
   /**
-   * 包装物体图像生成：异常包装 + 状态集合精确回收
-   */
-  const handleGenerateInteractableImg = useCallback(async (id: string) => {
-    setGeneratingImgIds(prev => new Set(prev).add(id));
-    try {
-      await generateInteractableImage(id);
-    } catch (e: any) {
-      const msg = e?.message || e?.toString() || '未知错误';
-      console.error(`[AiGeneration] 物体图像生成失败: ${id}`, e);
-      throw new Error(`图像生成失败: ${msg}`);
-    } finally {
-      setGeneratingImgIds(prev => {
-        if (!prev.has(id)) return prev;
-        const next = new Set(prev);
-        next.delete(id);
-        return next;
-      });
-    }
-  }, [generateInteractableImage]);
-
-  /**
    * 包装物体 3D 模型生成：异常包装 + 状态集合精确回收
    */
   const handleGenerateInteractable3D = useCallback(async (id: string) => {
@@ -242,10 +216,8 @@ export function useAiGeneration({
 
     // 生成状态
     isGeneratingLocationImg,
-    generatingImgIds,
     generating3DIds,
     handleGenerateLocationImage,
-    handleGenerateInteractableImg,
     handleGenerateInteractable3D
   };
 }

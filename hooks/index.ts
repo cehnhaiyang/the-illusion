@@ -34,7 +34,6 @@ export function useHooks() {
   const aiGenerationHook = useAiGeneration({
     updateStatus: stateSyncHook.updateStatus,
     generateCurrentLocationImage: assetHook.generateCurrentLocationImage,
-    generateInteractableImage: assetHook.generateInteractableImage,
     generateInteractableModel: assetHook.generateInteractableModel
   });
 
@@ -88,7 +87,7 @@ export function useHooks() {
         statusForAi,
         configHook.getActiveTextModel(),
         configHook.getActiveTextKeys(),
-        configHook.settings.text.activeProvider
+        configHook.getActiveTextProvider()
       );
 
       const parsed = parseAiResponse(rawResponse);
@@ -251,7 +250,6 @@ export function useHooks() {
             hasPatched = true;
             return {
               ...obj,
-              imageUrl: asset.assetType === '2d' ? asset.url : obj.imageUrl,
               modelUrl: asset.assetType === '3d' ? asset.url : obj.modelUrl
             };
           });
@@ -467,9 +465,6 @@ export function useHooks() {
 
     // 消息编辑
     editMessage,
-    deleteMessage,
-
-    // 设置（向后兼容）
-    onUpdateSettings: configHook.updateSettings
+    deleteMessage
   };
 }

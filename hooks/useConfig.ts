@@ -15,11 +15,32 @@ interface UseConfigReturn {
   setBrightness: (val: number) => void;
   resetSettings: () => void;
   // API 配置访问器
+  getActiveTextProvider: () => string;
   getActiveTextKeys: () => string[];
   getActiveTextModel: () => string;
   getActiveTextEndpoint: () => string;
   getActiveImageKey: () => string;
   getActive3DKey: () => string;
+}
+
+function isProviderConfig(item: unknown): item is ProviderConfig {
+  return (
+    typeof item === 'object' &&
+    item !== null &&
+    typeof (item as ProviderConfig).name === 'string' &&
+    Array.isArray((item as ProviderConfig).apiKey) &&
+    Array.isArray((item as ProviderConfig).model)
+  );
+}
+
+function mergeProviderList(defaults: ProviderConfig[], saved: unknown): ProviderConfig[] {
+  if (!Array.isArray(saved)) return defaults;
+  const validSaved = saved.filter(isProviderConfig);
+  if (validSaved.length === 0) return defaults;
+
+  const existingNames = new Set(validSaved.map(p => p.name));
+  const missingDefaults = defaults.filter(p => !existingNames.has(p.name));
+  return [...validSaved, ...missingDefaults];
 }
 
 export function useConfig(): UseConfigReturn {
@@ -44,21 +65,13 @@ export function useConfig(): UseConfigReturn {
         const merged: AppSettings = {
           ...DEFAULT_SETTINGS,
           ...parsed,
-          text: {
-            ...DEFAULT_SETTINGS.text,
-            ...parsed.text,
-            providers: { ...DEFAULT_SETTINGS.text.providers, ...parsed.text?.providers }
-          },
+          text: mergeProviderList(DEFAULT_SETTINGS.text, parsed.text),
           image: {
             ...DEFAULT_SETTINGS.image,
-            ...parsed.image,
-            providers: { ...DEFAULT_SETTINGS.image.providers, ...parsed.image?.providers }
+            ...(parsed.image && typeof parsed.image === 'object' ? parsed.image : {}),
+            providers: mergeProviderList(DEFAULT_SETTINGS.image.providers, parsed.image?.providers)
           },
-          threeD: {
-            ...DEFAULT_SETTINGS.threeD,
-            ...parsed.threeD,
-            providers: { ...DEFAULT_SETTINGS.threeD.providers, ...parsed.threeD?.providers }
-          }
+          threeD: mergeProviderList(DEFAULT_SETTINGS.threeD, parsed.threeD)
         };
 
         setSettings(merged);
@@ -103,11 +116,17 @@ export function useConfig(): UseConfigReturn {
     config: Partial<ProviderConfig>
   ) => {
     setSettings(prev => {
-      const next = { ...prev };
-      // @ts-ignore 动态属性访问
-      const currentConfig = next[modality].providers[provider];
-      // @ts-ignore
-      next[modality].providers[provider] = { ...currentConfig, ...config };
+      const updateList = (list: ProviderConfig[]): ProviderConfig[] => {
+        const exists = list.some(p => p.name === provider);
+        if (exists) {
+          return list.map(p => (p.name === provider ? { ...p, ...config } : p));
+        }
+        return [...list, { name: provider, apiKey: [], model: [], ...config }];
+      };
+
+      const next: AppSettings = modality === 'image'
+        ? { ...prev, image: { ...prev.image, providers: updateList(prev.image.providers) } }
+        : { ...prev, [modality]: updateList(prev[modality]) };
 
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(next));
       return next;
@@ -154,36 +173,36 @@ export function useConfig(): UseConfigReturn {
   // API 配置访问器
   // ==========================================
 
+  /** 获取当前激活的文本提供商名称 */
+  const getActiveTextProvider = useCallback((): string => {
+    return settings.text[0]?.name || '';
+  }, [settings.text]);
+
   /** 获取当前文本提供商的 API Key 列表（支持多 Key 轮询） */
   const getActiveTextKeys = useCallback((): string[] => {
-    const provider = settings.text.activeProvider;
-    const config = settings.text.providers[provider];
-    if (config?.apiKey?.length) {
-      return config.apiKey.filter((k: string) => k.trim());
+    const keys = settings.text[0]?.apiKey;
+    if (keys?.length) {
+      return keys.filter((k: string) => k.trim());
     }
     return [];
   }, [settings.text]);
 
-  const getActiveTextModel = useCallback(() => {
-    const provider = settings.text.activeProvider;
-    const models = settings.text.providers[provider]?.model;
-    return models?.[0] || '';
+  const getActiveTextModel = useCallback((): string => {
+    return settings.text[0]?.model?.[0] || '';
   }, [settings.text]);
 
-  const getActiveTextEndpoint = useCallback(() => {
+  const getActiveTextEndpoint = useCallback((): string => {
     return settings.proxyEndpoint || '';
   }, [settings.proxyEndpoint]);
 
-  const getActiveImageKey = useCallback(() => {
-    const provider = settings.image.activeProvider;
-    const keys = settings.image.providers[provider]?.apiKey;
-    return keys?.[0] || '';
+  const getActiveImageKey = useCallback((): string => {
+    const keys = settings.image.providers[0]?.apiKey;
+    return keys?.find((k: string) => k.trim()) || '';
   }, [settings.image]);
 
-  const getActive3DKey = useCallback(() => {
-    const provider = settings.threeD.activeProvider;
-    const keys = settings.threeD.providers[provider]?.apiKey;
-    return keys?.[0] || '';
+  const getActive3DKey = useCallback((): string => {
+    const keys = settings.threeD[0]?.apiKey;
+    return keys?.find((k: string) => k.trim()) || '';
   }, [settings.threeD]);
 
   // ==========================================
@@ -208,6 +227,7 @@ export function useConfig(): UseConfigReturn {
     setBrightness,
 
     // API 配置访问器
+    getActiveTextProvider,
     getActiveTextKeys,
     getActiveTextModel,
     getActiveTextEndpoint,
